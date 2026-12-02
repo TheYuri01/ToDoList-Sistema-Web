@@ -5,7 +5,7 @@ require __DIR__ . '/config.php';
 require __DIR__ . '/includes/auth.php';
 require_login();
 
-$blocoId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$blocoId = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 if (!$blocoId) {
     header('Location: meus_quadros.php');
     exit;

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require __DIR__ . '/config.php';
@@ -68,10 +69,12 @@ require __DIR__ . '/includes/header.php';
                                 <a href="bloco_editar.php?id=<?= (int)$b['id'] ?>" class="btn btn-sm text-muted-foreground" title="Editar bloco">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a href="bloco_excluir.php?id=<?= (int)$b['id'] ?>" class="btn btn-sm text-danger"
-                                   onclick="return confirm('Excluir este bloco e todas as tarefas dentro dele?')" title="Excluir bloco">
-                                    <i class="bi bi-trash"></i>
-                                </a>
+                                <form method="post" action="bloco_excluir.php" class="d-inline m-0" onsubmit="return confirm('Excluir este bloco e todas as tarefas dentro dele?')">
+                                    <input type="hidden" name="id" value="<?= (int)$b['id'] ?>">
+                                    <button type="submit" class="btn btn-sm text-danger" title="Excluir bloco">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
                             </div>
                         </div>
 
